@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HoyQué — El Waze de quien no tiene carro</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Clash+Display:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════
+   HOYQUÉ · DOCUMENTO DE IDENTIDAD COMPLETO
+   Estética: Constructivismo urbano · Señalética de metro
+   Energético, directo, colombiano, sin pretensiones
+══════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Nunito:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:       #f5f3ee;
+  --bg2:      #ede9e1;
+  --bg3:      #e4dfd5;
+  --ink:      #0f0e0b;
+  --ink2:     #1e1c17;
+  --muted:    #6b6456;
+  --muted2:   #9a9080;
+  --blue:     #1a4bff;
+  --blue2:    #3d66ff;
+  --blue-dim: rgba(26,75,255,0.08);
+  --green:    #00873a;
+  --green2:   #00a847;
+  --green-dim:rgba(0,135,58,0.08);
+  --amber:    #d97700;
+  --amber-dim:rgba(217,119,0,0.08);
+  --red:      #d42020;
+  --red-dim:  rgba(212,32,32,0.08);
+  --border:   #d4cfc6;
+  --border2:  #c4bfb5;
+  --cream:    #faf8f4;
+  --ff-head:  'DM Serif Display', Georgia, serif;
+  --ff-body:  'Nunito', sans-serif;
+  --ff-mono:  'DM Mono', monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--ff-body);
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ── PORTADA ── */
+.cover{
+  min-height:100vh;
+  background:var(--ink2);
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 6% 72px;
+  position:relative;overflow:hidden;
+  border-bottom:4px solid var(--blue);
+}
+
+/* Grid urbano decorativo */
+.cover-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+}
+
+/* Bus animado en el fondo */
+.cover-bus{
+  position:absolute;
+  top:50%;right:-10%;
+  transform:translateY(-50%);
+  font-size:clamp(180px,25vw,320px);
+  opacity:0.04;
+  animation:busMov 8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes busMov{
+  0%,100%{transform:translateY(-50%) translateX(0);}
+  50%{transform:translateY(-52%) translateX(-20px);}
+}
+
+.cover-glow{
+  position:absolute;
+  top:30%;left:10%;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(26,75,255,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+.cover-label{
+  font-family:var(--ff-mono);
+  font-size:11px;letter-spacing:5px;
+  text-transform:uppercase;
+  color:rgba(245,243,238,0.3);
+  margin-bottom:20px;
+  opacity:0;animation:up 0.8s ease forwards 0.2s;
+  display:flex;align-items:center;gap:12px;
+}
+.cover-label::before{
+  content:'';width:40px;height:1px;background:var(--blue);
+}
+
+.cover h1{
+  font-family:var(--ff-head);
+  font-size:clamp(56px,10vw,128px);
+  font-weight:400;line-height:0.9;
+  letter-spacing:-2px;
+  color:var(--bg);
+  margin-bottom:20px;
+  opacity:0;animation:up 0.8s ease forwards 0.4s;
+}
+.cover h1 em{
+  font-style:italic;
+  color:var(--blue);
+  display:block;
+}
+
+.cover-tagline{
+  font-family:var(--ff-head);
+  font-size:clamp(18px,2.5vw,26px);
+  font-style:italic;
+  color:rgba(245,243,238,0.5);
+  max-width:640px;
+  line-height:1.5;
+  margin-bottom:52px;
+  opacity:0;animation:up 0.8s ease forwards 0.6s;
+}
+.cover-tagline strong{
+  color:rgba(245,243,238,0.85);
+  font-style:normal;
+}
+
+.cover-stats{
+  display:flex;gap:0;
+  border:1px solid rgba(255,255,255,0.08);
+  width:fit-content;
+  opacity:0;animation:up 0.8s ease forwards 0.8s;
+  flex-wrap:wrap;
+}
+.cs{
+  padding:20px 28px;
+  border-right:1px solid rgba(255,255,255,0.08);
+  text-align:center;
+}
+.cs:last-child{border-right:none;}
+.cs-n{
+  font-family:var(--ff-head);
+  font-size:30px;color:var(--blue);
+  line-height:1;font-weight:400;
+}
+.cs-l{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(245,243,238,0.25);
+  margin-top:5px;
+}
+
+/* ── SECCIONES ── */
+.sec{
+  padding:100px 6%;
+  border-bottom:1px solid var(--border);
+  opacity:0;transform:translateY(24px);
+  transition:opacity 0.8s,transform 0.8s;
+}
+.sec.vis{opacity:1;transform:translateY(0);}
+.sec-warm{background:var(--bg2);}
+.sec-cream{background:var(--cream);}
+.sec-dark{background:var(--ink2);color:var(--bg);}
+.sec-blue{background:var(--blue);color:white;}
+
+.sec-tag{
+  font-family:var(--ff-mono);
+  font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--blue);
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-tag.white{color:rgba(255,255,255,0.6);}
+.sec-tag::after{
+  content:'';width:32px;height:1px;
+  background:currentColor;opacity:0.5;
+}
+
+h2{
+  font-family:var(--ff-head);
+  font-size:clamp(30px,4.5vw,60px);
+  font-weight:400;line-height:1.05;
+  letter-spacing:-0.5px;
+  color:var(--ink);
+  margin-bottom:24px;
+}
+h2 em{font-style:italic;color:var(--blue);}
+h2.white{color:white;}
+h2.white em{color:rgba(255,255,255,0.6);}
+
+.lead{
+  font-size:17px;
+  color:var(--muted);
+  line-height:1.8;
+  max-width:700px;
+  margin-bottom:16px;
+}
+.lead strong{color:var(--ink);font-weight:600;}
+.lead.white{color:rgba(255,255,255,0.7);}
+.lead.white strong{color:white;}
+
+/* ── VISION Y MISIÓN ── */
+.vm-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--border);
+  margin-top:48px;
+}
+.vm-card{
+  padding:48px 40px;
+  position:relative;overflow:hidden;
+}
+.vm-card.vision{background:var(--ink2);}
+.vm-card.mision{background:var(--cream);}
+
+.vm-card::after{
+  content:attr(data-letra);
+  position:absolute;right:-20px;bottom:-20px;
+  font-family:var(--ff-head);
+  font-size:200px;font-style:italic;
+  line-height:1;
+  pointer-events:none;
+  opacity:0.04;
+}
+.vm-card.vision::after{color:var(--blue);}
+.vm-card.mision::after{color:var(--ink);}
+
+.vm-tag{
+  font-family:var(--ff-mono);
+  font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+.vm-card.vision .vm-tag{color:var(--blue);}
+.vm-card.mision .vm-tag{color:var(--blue);}
+
+.vm-title{
+  font-family:var(--ff-head);
+  font-size:clamp(20px,2.5vw,32px);
+  font-weight:400;font-style:italic;
+  line-height:1.25;margin-bottom:20px;
+}
+.vm-card.vision .vm-title{color:var(--bg);}
+.vm-card.mision .vm-title{color:var(--ink);}
+
+.vm-body{font-size:15px;line-height:1.8;}
+.vm-card.vision .vm-body{color:rgba(245,243,238,0.6);}
+.vm-card.mision .vm-body{color:var(--muted);}
+
+.vm-quote{
+  margin-top:24px;padding:16px 20px;
+  border-left:3px solid;
+  font-family:var(--ff-head);
+  font-style:italic;font-size:16px;line-height:1.6;
+}
+.vm-card.vision .vm-quote{
+  border-color:var(--blue);
+  background:rgba(26,75,255,0.06);
+  color:var(--bg);
+}
+.vm-card.mision .vm-quote{
+  border-color:var(--blue);
+  background:var(--blue-dim);
+  color:var(--ink);
+}
+
+/* ── EL WAZE ── */
+.waze-comparacion{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  gap:0;align-items:center;
+  margin:48px 0;
+  background:var(--border);
+}
+.wc-lado{
+  background:var(--cream);
+  padding:40px 32px;
+}
+.wc-vs{
+  background:var(--ink2);
+  padding:32px 24px;
+  text-align:center;
+}
+.wc-vs-text{
+  font-family:var(--ff-head);
+  font-size:36px;font-style:italic;
+  color:rgba(245,243,238,0.2);
+}
+.wc-ico{font-size:40px;margin-bottom:12px;display:block;}
+.wc-nombre{
+  font-family:var(--ff-head);
+  font-size:22px;font-weight:400;
+  color:var(--ink);margin-bottom:16px;
+}
+.wc-items{display:flex;flex-direction:column;gap:8px;}
+.wc-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;
+  font-size:13px;color:var(--muted);
+  background:var(--bg2);
+  border-left:3px solid;line-height:1.5;
+}
+.wc-lado:first-child .wc-item{border-color:var(--blue);}
+.wc-lado:last-child .wc-item{border-color:var(--green);}
+
+/* ── CÓMO FUNCIONA EL BUS ── */
+.bus-pipeline{
+  display:flex;flex-direction:column;gap:0;
+  margin-top:48px;
+  position:relative;
+}
+.bus-pipeline::before{
+  content:'';
+  position:absolute;left:28px;top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom,var(--blue),rgba(26,75,255,0.1));
+}
+.bp-step{
+  display:flex;gap:0;
+  position:relative;
+  transition:all 0.3s;
+}
+.bp-step:hover .bp-body{background:var(--bg3);}
+.bp-n{
+  width:56px;flex-shrink:0;
+  display:flex;align-items:flex-start;
+  justify-content:center;
+  padding-top:28px;z-index:2;
+}
+.bp-dot{
+  width:18px;height:18px;
+  background:var(--cream);
+  border:3px solid var(--blue);
+  border-radius:50%;
+  transition:all 0.3s;
+}
+.bp-step:hover .bp-dot{
+  background:var(--blue);
+  box-shadow:0 0 0 4px rgba(26,75,255,0.15);
+}
+.bp-body{
+  flex:1;padding:24px 24px 32px;
+  border-bottom:1px solid var(--border);
+  transition:background 0.3s;
+}
+.bp-step:last-child .bp-body{border-bottom:none;}
+.bp-tag{
+  font-family:var(--ff-mono);
+  font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:6px;
+}
+.bp-title{
+  font-family:var(--ff-head);
+  font-size:20px;color:var(--ink);
+  margin-bottom:8px;
+}
+.bp-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+.bp-ejemplo{
+  padding:12px 16px;
+  background:var(--ink2);
+  border-left:3px solid var(--blue);
+  font-family:var(--ff-mono);
+  font-size:12px;color:rgba(245,243,238,0.7);
+  line-height:1.6;
+}
+.bp-ejemplo strong{color:var(--blue);}
+
+/* ── FUENTES DE DATOS ── */
+.fuentes-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--border);
+  margin-top:48px;
+}
+.fuente-card{
+  background:var(--cream);
+  padding:32px 26px;
+  transition:background 0.3s;
+  position:relative;overflow:hidden;
+}
+.fuente-card:hover{background:var(--bg2);}
+.fc-n{
+  font-family:var(--ff-head);
+  font-size:72px;font-style:italic;
+  color:var(--border);line-height:1;
+  margin-bottom:12px;
+  transition:color 0.3s;
+}
+.fuente-card:hover .fc-n{color:var(--blue);}
+.fc-ico{font-size:28px;margin-bottom:10px;}
+.fc-tag{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:6px;
+}
+.fc-name{
+  font-family:var(--ff-head);
+  font-size:18px;color:var(--ink);margin-bottom:8px;
+}
+.fc-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+.fc-update{
+  margin-top:12px;
+  font-family:var(--ff-mono);
+  font-size:10px;color:var(--blue);
+  border-top:1px solid var(--border);
+  padding-top:10px;
+}
+
+/* ── DATOS CAPTURADOS ── */
+.datos-tabla{
+  margin-top:48px;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.dt-header{
+  display:grid;grid-template-columns:60px 1fr 1fr auto;
+  background:var(--ink2);
+}
+.dt-th{
+  padding:12px 16px;
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(245,243,238,0.4);
+}
+.dt-row{
+  display:grid;grid-template-columns:60px 1fr 1fr auto;
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+}
+.dt-row:last-child{border-bottom:none;}
+.dt-row:hover{background:var(--bg3);}
+.dt-td{
+  padding:14px 16px;
+  font-size:13px;color:var(--muted);
+  display:flex;align-items:center;
+}
+.dt-td.ico{font-size:18px;}
+.dt-td.b{color:var(--ink);font-weight:600;}
+.dt-td.val{color:var(--blue);font-family:var(--ff-mono);font-size:12px;font-weight:500;}
+.dt-td.como{font-size:12px;color:var(--muted2);}
+
+/* ── BENEFICIOS PERSONAS ── */
+.personas-grid{
+  display:flex;flex-direction:column;gap:2px;
+  background:var(--border);margin-top:48px;
+}
+.persona-card{
+  background:var(--cream);
+  display:grid;grid-template-columns:80px 1fr;
+  gap:0;transition:background 0.3s;
+}
+.persona-card:hover{background:var(--bg2);}
+.pc-ico{
+  display:flex;align-items:center;
+  justify-content:center;font-size:32px;
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+}
+.pc-body{padding:24px 28px;}
+.pc-quien{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:5px;
+}
+.pc-nombre{
+  font-family:var(--ff-head);
+  font-size:18px;color:var(--ink);margin-bottom:8px;
+}
+.pc-desc{font-size:14px;color:var(--muted);line-height:1.7;}
+.pc-desc strong{color:var(--ink);font-weight:600;}
+.pc-ejemplos{
+  display:flex;flex-direction:column;gap:5px;
+  margin-top:12px;
+}
+.pc-ej{
+  font-size:13px;color:var(--muted);
+  padding-left:14px;position:relative;
+  line-height:1.5;
+}
+.pc-ej::before{
+  content:'→';
+  position:absolute;left:0;
+  color:var(--blue);font-size:11px;
+  top:1px;
+}
+
+/* ── IMPACTO SOCIAL ── */
+.impacto-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--border);
+  margin-top:48px;
+}
+.impacto-card{
+  background:var(--cream);
+  padding:36px 28px;
+  transition:all 0.3s;
+}
+.impacto-card:hover{background:var(--bg2);}
+.ic-n{
+  font-family:var(--ff-head);
+  font-size:60px;font-style:italic;
+  color:var(--border);line-height:1;
+  margin-bottom:16px;
+  transition:color 0.3s;
+}
+.impacto-card:hover .ic-n{color:var(--blue);}
+.ic-title{
+  font-family:var(--ff-head);
+  font-size:18px;color:var(--ink);margin-bottom:10px;
+}
+.ic-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+.ic-resultado{
+  padding:8px 12px;
+  background:var(--blue-dim);
+  border-left:2px solid var(--blue);
+  font-size:12px;color:var(--ink);line-height:1.5;
+}
+
+/* ── MONETIZACIÓN ── */
+.mono-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--border);
+  margin-top:48px;
+}
+.mono-card{
+  background:var(--cream);
+  padding:36px 30px;
+}
+.mono-n{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:12px;
+}
+.mono-title{
+  font-family:var(--ff-head);
+  font-size:20px;color:var(--ink);margin-bottom:8px;
+}
+.mono-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.mono-valor{
+  font-family:var(--ff-head);
+  font-size:28px;color:var(--blue);
+}
+.mono-val-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+
+/* ── PROYECCIÓN ── */
+.proy-wrap{overflow-x:auto;margin-top:48px;}
+table{width:100%;border-collapse:collapse;min-width:650px;}
+thead tr{
+  background:var(--ink2);
+  border-bottom:3px solid var(--blue);
+}
+th{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(245,243,238,0.5);
+  padding:12px 16px;text-align:left;
+}
+td{
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;color:var(--muted);
+}
+tr:hover td{background:var(--bg3);}
+td.b{
+  font-family:var(--ff-head);
+  color:var(--ink);font-size:15px;
+}
+td.g{
+  font-family:var(--ff-mono);
+  color:var(--green);font-weight:500;
+}
+td.bl{
+  font-family:var(--ff-mono);
+  color:var(--blue);font-weight:500;
+}
+tr.total-row td{background:var(--blue-dim);}
+tr.total-row td.big{
+  font-family:var(--ff-head);
+  font-size:18px;color:var(--blue);
+}
+
+/* ── COSTO ── */
+.costos-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--border);
+  margin-top:48px;
+}
+.costo-card{
+  background:var(--cream);
+  padding:28px 22px;text-align:center;
+  transition:background 0.3s;
+}
+.costo-card:hover{background:var(--bg2);}
+.cc-cat{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted2);
+  margin-bottom:8px;
+}
+.cc-n{
+  font-family:var(--ff-head);
+  font-size:28px;color:var(--ink);
+  margin-bottom:4px;
+}
+.cc-l{font-size:12px;color:var(--muted);}
+
+/* ── MARKETING ── */
+.marketing-steps{
+  display:flex;flex-direction:column;gap:2px;
+  background:var(--border);margin-top:48px;
+}
+.ms-item{
+  background:var(--cream);
+  display:grid;grid-template-columns:80px 1fr auto;
+  gap:0;transition:background 0.3s;
+}
+.ms-item:hover{background:var(--bg2);}
+.ms-n{
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-head);
+  font-size:32px;font-style:italic;
+  color:var(--border);
+  border-right:1px solid var(--border);
+  transition:color 0.3s;
+}
+.ms-item:hover .ms-n{color:var(--blue);}
+.ms-body{padding:22px 24px;}
+.ms-canal{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:4px;
+}
+.ms-title{
+  font-family:var(--ff-head);
+  font-size:17px;color:var(--ink);margin-bottom:4px;
+}
+.ms-desc{font-size:13px;color:var(--muted);line-height:1.55;}
+.ms-meta{
+  padding:22px 20px 22px 0;
+  display:flex;flex-direction:column;
+  align-items:flex-end;justify-content:center;gap:4px;
+}
+.ms-costo{
+  font-family:var(--ff-mono);
+  font-size:12px;color:var(--blue);font-weight:500;
+}
+.ms-result{font-size:11px;color:var(--muted);}
+
+/* ── ESCALABILIDAD ── */
+.escala-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;background:var(--border);margin-top:48px;
+}
+.es-step{
+  background:var(--cream);
+  padding:28px 20px;text-align:center;
+  transition:background 0.3s;position:relative;
+}
+.es-step:hover{background:var(--bg2);}
+.es-step:not(:last-child)::after{
+  content:'→';
+  position:absolute;right:-12px;top:50%;
+  transform:translateY(-50%);
+  color:var(--border2);
+  font-size:20px;z-index:2;
+}
+.es-n{
+  font-family:var(--ff-head);
+  font-size:52px;font-style:italic;
+  color:var(--border);line-height:1;
+  margin-bottom:10px;
+  transition:color 0.3s;
+}
+.es-step:hover .es-n{color:var(--blue);}
+.es-flag{font-size:24px;margin-bottom:8px;}
+.es-title{
+  font-family:var(--ff-head);
+  font-size:15px;color:var(--ink);margin-bottom:6px;
+}
+.es-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.es-val{
+  font-family:var(--ff-mono);
+  font-size:11px;color:var(--blue);
+  margin-top:8px;font-weight:500;
+}
+
+/* ── PLAN DE TRABAJO ── */
+.plan-timeline{
+  display:flex;flex-direction:column;
+  gap:0;margin-top:48px;
+  position:relative;
+}
+.plan-timeline::before{
+  content:'';
+  position:absolute;left:24px;top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom,var(--blue),rgba(26,75,255,0.1));
+}
+.pt-item{
+  display:flex;gap:0;position:relative;
+}
+.pt-n{
+  width:48px;flex-shrink:0;
+  display:flex;align-items:flex-start;
+  justify-content:center;
+  padding-top:28px;z-index:2;
+}
+.pt-dot{
+  width:16px;height:16px;
+  background:var(--cream);
+  border:3px solid var(--blue);
+  border-radius:50%;transition:all 0.3s;
+}
+.pt-item:hover .pt-dot{
+  background:var(--blue);
+}
+.pt-body{
+  flex:1;padding:20px 20px 28px;
+  border-bottom:1px solid var(--border);
+}
+.pt-item:last-child .pt-body{border-bottom:none;}
+.pt-semana{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:4px;
+}
+.pt-title{
+  font-family:var(--ff-head);
+  font-size:18px;color:var(--ink);margin-bottom:6px;
+}
+.pt-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+.pt-tags{
+  display:flex;gap:6px;flex-wrap:wrap;
+  margin-top:10px;
+}
+.pt-tag{
+  font-family:var(--ff-mono);
+  font-size:9px;letter-spacing:1px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border:1px solid var(--border);
+  color:var(--muted2);
+}
+.pt-tag.key{color:var(--blue);border-color:var(--blue);}
+
+/* ── CIERRE ── */
+.cierre{
+  padding:140px 6%;
+  background:var(--ink2);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cierre::before{
+  content:'🚌';
+  position:absolute;
+  font-size:400px;
+  right:-5%;top:50%;
+  transform:translateY(-50%);
+  opacity:0.03;
+  pointer-events:none;
+}
+.cierre h2{
+  font-family:var(--ff-head);
+  font-size:clamp(36px,6vw,80px);
+  font-weight:400;line-height:0.95;
+  letter-spacing:-1px;
+  color:var(--bg);
+  max-width:900px;
+  margin:0 auto 28px;
+}
+.cierre h2 em{font-style:italic;color:var(--blue);}
+.cierre p{
+  font-size:17px;
+  color:rgba(245,243,238,0.5);
+  max-width:600px;
+  margin:0 auto 48px;
+  line-height:1.8;
+}
+.cierre-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--ff-mono);
+  font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--ink);background:var(--bg);
+  border:none;padding:16px 32px;
+  cursor:pointer;transition:all 0.2s;
+}
+.cierre-btn:hover{background:var(--blue);color:white;}
+
+/* ── FOOTER ── */
+footer{
+  padding:60px 6%;
+  background:var(--bg2);
+  border-top:3px solid var(--ink2);
+  display:flex;justify-content:space-between;
+  align-items:flex-end;flex-wrap:wrap;gap:20px;
+}
+.footer-logo{
+  font-family:var(--ff-head);
+  font-size:32px;font-style:italic;color:var(--blue);
+}
+.footer-tag{
+  font-family:var(--ff-mono);
+  font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted2);
+  margin-top:4px;
+}
+.footer-centro{
+  font-family:var(--ff-mono);
+  font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--muted2);text-align:center;
+  line-height:1.8;
+}
+.footer-vals{
+  text-align:right;
+  font-family:var(--ff-mono);
+  font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--muted);line-height:2;
+}
+
+/* ── INTERACTIVO — SIMULADOR BUS ── */
+.simulador{
+  background:var(--ink2);
+  border-radius:0;
+  padding:32px;
+  margin-top:48px;
+  position:relative;overflow:hidden;
+}
+.sim-header{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:24px;
+}
+.sim-title{
+  font-family:var(--ff-mono);
+  font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--blue);
+}
+.sim-live{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--ff-mono);
+  font-size:10px;color:var(--green2);
+}
+.sim-live::before{
+  content:'';width:6px;height:6px;
+  background:var(--green2);border-radius:50%;
+  animation:blink 1.2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.ruta-tracker{
+  background:rgba(245,243,238,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  padding:20px;margin-bottom:16px;
+}
+.rt-ruta{
+  display:flex;align-items:center;
+  justify-content:space-between;margin-bottom:16px;
+}
+.rt-nombre{
+  font-family:var(--ff-head);
+  font-size:20px;color:var(--bg);
+}
+.rt-mins{
+  font-family:var(--ff-head);
+  font-size:36px;color:var(--green2);
+  font-style:italic;
+}
+.rt-barra{
+  height:8px;background:rgba(255,255,255,0.06);
+  border-radius:100px;overflow:hidden;margin-bottom:8px;
+}
+.rt-fill{
+  height:100%;background:var(--green2);
+  border-radius:100px;
+  transition:width 1s linear;
+}
+.rt-info{
+  display:flex;justify-content:space-between;
+  font-family:var(--ff-mono);
+  font-size:10px;color:rgba(245,243,238,0.4);
+}
+.rt-reportes{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin-top:12px;
+}
+.rt-reporte{
+  font-size:11px;
+  padding:4px 10px;
+  border:1px solid rgba(255,255,255,0.1);
+  color:rgba(245,243,238,0.5);
+  font-family:var(--ff-mono);
+}
+
+.sim-btns{
+  display:flex;gap:8px;
+}
+.sim-btn{
+  flex:1;padding:12px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:transparent;
+  color:rgba(245,243,238,0.6);
+  font-family:var(--ff-mono);
+  font-size:11px;letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;transition:all 0.2s;
+}
+.sim-btn.verde:hover{background:var(--green-dim);border-color:var(--green2);color:var(--green2);}
+.sim-btn.amarillo:hover{background:var(--amber-dim);border-color:var(--amber);color:var(--amber);}
+.sim-btn.rojo:hover{background:var(--red-dim);border-color:var(--red);color:var(--red);}
+
+/* ── REVEAL ── */
+@keyframes up{
+  from{opacity:0;transform:translateY(16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:900px){
+  .vm-grid,.waze-comparacion,.fuentes-grid,.impacto-grid,
+  .mono-grid,.escala-steps,.costos-grid{grid-template-columns:1fr;}
+  .wc-vs{display:none;}
+  .es-step::after{display:none;}
+  .persona-card,.ms-item{grid-template-columns:1fr;}
+  .pc-ico,.ms-n{height:60px;border-right:none;border-bottom:1px solid var(--border);}
+  .ms-meta{display:none;}
+  .cover-stats{flex-wrap:wrap;}
+  .cs{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);}
+  footer{flex-direction:column;align-items:flex-start;}
+  .footer-vals{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ PORTADA ══ -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-bus">🚌</div>
+
+  <div class="cover-label">Documento de identidad · HoyQué · 2025</div>
+
+  <h1>
+    Hoy<em>Qué.</em>
+  </h1>
+
+  <p class="cover-tagline">
+    <strong>El Waze de quien no tiene carro.</strong>
+    La primera plataforma de inteligencia colectiva para el transporte público colombiano —
+    gratis, en tiempo real, alimentada por millones de personas.
+  </p>
+
+  <div class="cover-stats">
+    <div class="cs">
+      <div class="cs-n">28M</div>
+      <div class="cs-l">Usuarios potenciales Colombia</div>
+    </div>
+    <div class="cs">
+      <div class="cs-n">2×/día</div>
+      <div class="cs-l">Uso mínimo garantizado</div>
+    </div>
+    <div class="cs">
+      <div class="cs-n">10</div>
+      <div class="cs-l">Datos por usuario</div>
+    </div>
+    <div class="cs">
+      <div class="cs-n">$2.7M</div>
+      <div class="cs-l">Costo de arranque COP</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUÉ ES ══ -->
+<section class="sec sec-cream" id="que-es">
+  <div class="sec-tag">La idea</div>
+  <h2>Una sola pregunta.<br>Una <em>solución masiva.</em></h2>
+
+  <p class="lead">
+    Todos los días, decenas de millones de colombianos se paran en una esquina y hacen lo mismo: mirar hacia la calle esperando el bus que no saben cuándo va a llegar. Sin información. Sin certeza. Con el tiempo corriendo.
+  </p>
+
+  <p class="lead">
+    <strong>Waze resolvió ese problema para quien tiene carro.</strong> Le dijo exactamente dónde estaba el trancón, qué ruta tomar, cuánto iba a tardar. Y lo hizo usando los datos de millones de conductores que sin saberlo se estaban ayudando mutuamente.
+  </p>
+
+  <p class="lead">
+    <strong>HoyQué hace exactamente lo mismo — pero para el otro 60% de Colombia que no tiene carro.</strong> El que toma el bus, el SITP, el Metro, el MÍO, el TransMilenio, el cable. El que más necesita la información y el que menos la ha tenido.
+  </p>
+
+  <div style="margin-top:40px;background:var(--ink2);padding:40px 48px;border-left:4px solid var(--blue);">
+    <div style="font-family:var(--ff-head);font-size:24px;font-style:italic;color:var(--bg);line-height:1.4;margin-bottom:12px;">
+      "Si Waze le dijo al conductor cuándo llega — HoyQué le dice al pasajero cuándo llega su bus. Misma tecnología. Misma comunidad. El mercado que nadie atendió."
+    </div>
+    <div style="font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,243,238,0.3);">El fundamento de HoyQué</div>
+  </div>
+</section>
+
+<!-- ══ VISIÓN Y MISIÓN ══ -->
+<section class="sec sec-warm" id="vision">
+  <div class="sec-tag">Identidad</div>
+  <h2>Por qué existimos<br>y hacia dónde <em>vamos.</em></h2>
+
+  <div class="vm-grid">
+    <div class="vm-card vision" data-letra="V">
+      <div class="vm-tag">Visión</div>
+      <div class="vm-title">
+        Ser la plataforma que le devuelve a cada colombiano el control de su tiempo — convirtiendo la incertidumbre del transporte público en información clara, en tiempo real y al alcance de todos.
+      </div>
+      <p class="vm-body">
+        Vemos un país donde nadie pierde horas valiosas parado en una esquina sin saber si el bus ya pasó o está por llegar. Un país donde moverse en transporte público sea tan predecible y confiable como hacerlo en carro propio — no porque el sistema oficial cambie de un día para otro, sino porque millones de personas que comparten el mismo problema empiezan a compartir también lo que saben, y esa inteligencia colectiva se vuelve más poderosa que cualquier sistema centralizado.
+        <br><br>
+        HoyQué no espera que el Estado resuelva primero. Construye la red de información que funciona hoy, con lo que ya existe, para la gente que más lo necesita.
+      </p>
+      <div class="vm-quote">
+        "Waze no arregló las vías — le enseñó a la gente a navegarlas mejor. HoyQué no va a arreglar el sistema de buses — le va a dar a la gente la información que el sistema nunca le dio."
+      </div>
+    </div>
+
+    <div class="vm-card mision" data-letra="M">
+      <div class="vm-tag">Misión</div>
+      <div class="vm-title">
+        Conectar a los usuarios del transporte público colombiano con información en tiempo real — gratuita, comunitaria y confiable — mientras construimos el activo de datos más valioso del mercado digital latinoamericano.
+      </div>
+      <p class="vm-body">
+        Nuestra misión tiene dos caras que se alimentan mutuamente. Para el usuario: información que le devuelve tiempo, tranquilidad y control sobre su movilidad diaria. Para el negocio: la base de datos de comportamiento urbano más completa y actualizada de Colombia — construida de forma ética, con consentimiento y con un valor claro para quien la genera.
+        <br><br>
+        El usuario no es el producto. El usuario es el beneficiario. Los datos que genera, tratados con responsabilidad, financian el servicio que recibe gratis.
+      </p>
+      <div class="vm-quote">
+        Lo que construimos sirve al usuario hoy y le sirve a Colombia mañana. Un negocio que solo se beneficia a sí mismo no dura. Uno que beneficia a millones, escala solo.
+      </div>
+    </div>
+  </div>
+
+  <!-- Valores -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-top:2px;">
+    <div style="background:var(--cream);padding:24px 20px;">
+      <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Valor 1</div>
+      <div style="font-family:var(--ff-head);font-size:17px;color:var(--ink);margin-bottom:6px;">Reciprocidad</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;">El usuario da sus datos. Nosotros le damos información que vale tiempo real. El intercambio tiene que ser justo.</div>
+    </div>
+    <div style="background:var(--cream);padding:24px 20px;">
+      <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Valor 2</div>
+      <div style="font-family:var(--ff-head);font-size:17px;color:var(--ink);margin-bottom:6px;">Acceso universal</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;">Gratis para siempre. La información del bus no puede ser un privilegio de quien puede pagar.</div>
+    </div>
+    <div style="background:var(--cream);padding:24px 20px;">
+      <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Valor 3</div>
+      <div style="font-family:var(--ff-head);font-size:17px;color:var(--ink);margin-bottom:6px;">Transparencia</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;">Le decimos exactamente al usuario para qué usamos sus datos. Sin letra pequeña que nadie lee.</div>
+    </div>
+    <div style="background:var(--cream);padding:24px 20px;">
+      <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Valor 4</div>
+      <div style="font-family:var(--ff-head);font-size:17px;color:var(--ink);margin-bottom:6px;">Comunidad primero</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;">El producto lo construyen las personas que lo usan. Cada reporte hace la app mejor para todos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EL WAZE ══ -->
+<section class="sec sec-cream" id="waze">
+  <div class="sec-tag">La analogía perfecta</div>
+  <h2>Waze lo hizo<br>para el carro.<br><em>HoyQué lo hace</em><br>para el bus.</h2>
+
+  <p class="lead">No es una metáfora. Es el mismo modelo técnico, el mismo modelo de comunidad y el mismo modelo de negocio — aplicado al mercado que tiene 5 veces más usuarios y cero soluciones.</p>
+
+  <div class="waze-comparacion">
+    <div class="wc-lado">
+      <span class="wc-ico">🚗</span>
+      <div class="wc-nombre">Waze</div>
+      <div class="wc-items">
+        <div class="wc-item">Conductores reportan trancones en tiempo real</div>
+        <div class="wc-item">El algoritmo calcula la ruta más rápida</div>
+        <div class="wc-item">Todos se benefician de los reportes de todos</div>
+        <div class="wc-item">Datos de movilidad vendidos a marcas y gobiernos</div>
+        <div class="wc-item">Mercado objetivo: personas con carro</div>
+        <div class="wc-item">Colombia: 5 millones de conductores activos</div>
+      </div>
+    </div>
+
+    <div class="wc-vs">
+      <div class="wc-vs-text">vs</div>
+    </div>
+
+    <div class="wc-lado">
+      <span class="wc-ico">🚌</span>
+      <div class="wc-nombre">HoyQué</div>
+      <div class="wc-items">
+        <div class="wc-item">Pasajeros reportan el estado del bus en tiempo real</div>
+        <div class="wc-item">El sistema calcula el tiempo de llegada real</div>
+        <div class="wc-item">Todos se benefician de los reportes de todos</div>
+        <div class="wc-item">Datos de movilidad vendidos a marcas y gobiernos</div>
+        <div class="wc-item">Mercado objetivo: personas sin carro</div>
+        <div class="wc-item">Colombia: 28 millones de usuarios de bus</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2px;background:var(--blue);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+    <div style="font-family:var(--ff-head);font-size:22px;font-style:italic;color:white;">La diferencia más importante</div>
+    <div style="font-family:var(--ff-head);font-size:44px;font-style:italic;color:rgba(255,255,255,0.2);">5.6×</div>
+    <div style="font-size:15px;color:rgba(255,255,255,0.7);max-width:400px;line-height:1.6;">El mercado de HoyQué es <strong style="color:white;">5.6 veces más grande</strong> que el de Waze en Colombia — y tiene cero soluciones comparables. Eso es lo que hace esta oportunidad única.</div>
+  </div>
+</section>
+
+<!-- ══ CÓMO SABE DÓNDE ESTÁ EL BUS ══ -->
+<section class="sec sec-warm" id="como-funciona">
+  <div class="sec-tag">La pregunta clave</div>
+  <h2>¿Cómo sabe HoyQué<br>dónde está<br><em>tu bus?</em></h2>
+
+  <p class="lead">Esta es la pregunta que más hacen. Y la respuesta tiene varias capas — porque no depende de una sola fuente. Depende de la inteligencia combinada de múltiples sistemas trabajando al mismo tiempo.</p>
+
+  <div class="bus-pipeline">
+
+    <div class="bp-step">
+      <div class="bp-n"><div class="bp-dot"></div></div>
+      <div class="bp-body">
+        <div class="bp-tag">Capa 1 · La base oficial</div>
+        <div class="bp-title">Los datos GTFS — el horario oficial en tiempo real</div>
+        <p class="bp-desc">TransMilenio, el SITP de Bogotá, el Metro de Medellín, el MÍO de Cali y el Metropolitano de Barranquilla están obligados por ley a publicar sus datos en formato GTFS — General Transit Feed Specification. Ese archivo contiene todas las rutas, todas las paradas, todos los horarios y en algunos sistemas la posición GPS de cada bus en tiempo real. HoyQué se conecta a esos datos gratuitamente y los integra como base del sistema.</p>
+        <div class="bp-ejemplo">
+          <strong>Ejemplo real:</strong> El bus B74 de TransMilenio tiene GPS. Ese dato está en el API público de TransMilenio. HoyQué lo consume en tiempo real y te dice exactamente dónde está el articulado en este momento.
+        </div>
+      </div>
+    </div>
+
+    <div class="bp-step">
+      <div class="bp-n"><div class="bp-dot"></div></div>
+      <div class="bp-body">
+        <div class="bp-tag">Capa 2 · La comunidad — el corazón del sistema</div>
+        <div class="bp-title">Los reportes de los usuarios — igual que Waze</div>
+        <p class="bp-desc">Para las rutas que no tienen GPS oficial — que son la mayoría de los buses informales — los propios usuarios son los sensores. Cuando alguien toca 🟢 "el bus viene", ese reporte llega al servidor con la hora y la parada exacta. El sistema triangula con otros reportes de la misma ruta y calcula un tiempo estimado de llegada. Cuantos más usuarios reportan, más preciso es el dato.</p>
+        <div class="bp-ejemplo">
+          <strong>Ejemplo real:</strong> 3 usuarios en diferentes paradas de la ruta 99B reportaron que el bus pasó en los últimos 8 minutos. El sistema sabe la distancia entre paradas y calcula: "Si pasó por la Calle 80 hace 5 minutos y el bus tarda 3 minutos entre paradas, está llegando a la Calle 72 ahora mismo."
+        </div>
+      </div>
+    </div>
+
+    <div class="bp-step">
+      <div class="bp-n"><div class="bp-dot"></div></div>
+      <div class="bp-body">
+        <div class="bp-tag">Capa 3 · La inteligencia histórica</div>
+        <div class="bp-title">El sistema aprende los patrones reales</div>
+        <p class="bp-desc">Después de 30 días de datos, el sistema sabe cosas que ningún horario oficial sabe: que el bus 99B siempre llega tarde los lunes entre 7am y 9am por el trancón de la Calle 80, que los viernes a las 6pm hay uno extra que no aparece en el horario, que en días de lluvia la frecuencia baja a la mitad. Esos patrones históricos mejoran automáticamente la predicción en tiempo real.</p>
+        <div class="bp-ejemplo">
+          <strong>Ejemplo real:</strong> Son las 7:45am del lunes y el horario dice que el C12 pasa cada 12 minutos. El sistema sabe por experiencia que ese bus tiene 18 minutos de retraso promedio a esa hora en ese día. Muestra 18 minutos, no 12. Eso es predecir la realidad, no el deseo.
+        </div>
+      </div>
+    </div>
+
+    <div class="bp-step">
+      <div class="bp-n"><div class="bp-dot"></div></div>
+      <div class="bp-body">
+        <div class="bp-tag">Capa 4 · Los reportes de WhatsApp</div>
+        <div class="bp-title">El usuario reporta sin abrir la app</div>
+        <p class="bp-desc">El usuario que activa el reporte por WhatsApp puede enviar un emoji desde el chat — 🟢 🟡 🔴 — y ese reporte se procesa automáticamente igual que si lo hubiera hecho desde la app. Sin fricción. Desde el bus, con el celular en el bolsillo, en 2 segundos. El volumen de reportes por WhatsApp puede ser 3 veces mayor al de la app porque elimina la barrera de tener que abrirla.</p>
+        <div class="bp-ejemplo">
+          <strong>Ejemplo real:</strong> Son las 8:02am. El usuario está subiendo al bus 99B. Sin abrir HoyQué, abre WhatsApp y manda 🟢. El bot recibe el mensaje, identifica la ruta y la parada por el perfil del usuario y actualiza el mapa para todos los que esperan en la misma ruta.
+        </div>
+      </div>
+    </div>
+
+    <div class="bp-step">
+      <div class="bp-n"><div class="bp-dot"></div></div>
+      <div class="bp-body">
+        <div class="bp-tag">Capa 5 · La validación cruzada</div>
+        <div class="bp-title">El sistema detecta reportes falsos automáticamente</div>
+        <p class="bp-desc">Un solo reporte puede estar equivocado. Por eso el sistema no confía en uno solo — necesita confirmación de al menos 2 fuentes independientes antes de cambiar el estado de una ruta. Si un usuario dice 🟢 y todos los demás dicen 🔴, el sistema pesa la mayoría y descarta el reporte aislado. La comunidad se autorregula igual que Wikipedia.</p>
+        <div class="bp-ejemplo">
+          <strong>Ejemplo real:</strong> Un usuario mal intencionado reporta 🟢 cuando el bus lleva 30 minutos sin pasar. Pero 5 usuarios más en la misma parada reportaron 🔴. El sistema descarta automáticamente el reporte falso y mantiene la alerta de demora activa.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIMULADOR INTERACTIVO -->
+  <div class="simulador">
+    <div class="sim-header">
+      <div class="sim-title">📡 Simulador — así funciona en tiempo real</div>
+      <div class="sim-live">Calculando</div>
+    </div>
+
+    <div class="ruta-tracker">
+      <div class="rt-ruta">
+        <div class="rt-nombre">Bus 99B · Ruta Portal Norte → Usme</div>
+        <div style="text-align:right;">
+          <div class="rt-mins" id="simMins">7</div>
+          <div style="font-family:var(--ff-mono);font-size:10px;color:rgba(245,243,238,0.3);">minutos estimados</div>
+        </div>
+      </div>
+      <div class="rt-barra">
+        <div class="rt-fill" id="simBarra" style="width:60%;"></div>
+      </div>
+      <div class="rt-info">
+        <span>📍 Calle 80 con Kr 15</span>
+        <span id="simEstado">🟢 En camino normal</span>
+      </div>
+      <div class="rt-reportes" id="simReportes">
+        <div class="rt-reporte">🟢 Usuario hace 2 min</div>
+        <div class="rt-reporte">🟢 Usuario hace 4 min</div>
+        <div class="rt-reporte">Horario oficial: 8 min</div>
+      </div>
+    </div>
+
+    <div class="sim-btns">
+      <button class="sim-btn verde" onclick="reportarSim('verde')">🟢 Viene normal</button>
+      <button class="sim-btn amarillo" onclick="reportarSim('amarillo')">🟡 Viene lleno</button>
+      <button class="sim-btn rojo" onclick="reportarSim('rojo')">🔴 No ha pasado</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FUENTES DE DATOS ══ -->
+<section class="sec sec-cream" id="fuentes">
+  <div class="sec-tag">Las fuentes</div>
+  <h2>Seis fuentes.<br>Un sistema.<br><em>Sin encuestas.</em></h2>
+
+  <p class="lead">HoyQué no depende de que la gente responda preguntas directamente. Captura información de seis fuentes simultáneas y las combina para dar el dato más preciso posible.</p>
+
+  <div class="fuentes-grid">
+    <div class="fuente-card">
+      <div class="fc-n">01</div>
+      <div class="fc-ico">🛰️</div>
+      <div class="fc-tag">Datos oficiales</div>
+      <div class="fc-name">GTFS + GPS oficial</div>
+      <p class="fc-desc">Los datos de rutas, paradas y horarios de TransMilenio, SITP, Metro de Medellín y MÍO de Cali. Publicados gratuitamente por ley. En algunos sistemas incluye posición GPS en tiempo real de cada bus.</p>
+      <div class="fc-update">Actualización: tiempo real · Precisión: alta · Costo: $0</div>
+    </div>
+
+    <div class="fuente-card">
+      <div class="fc-n">02</div>
+      <div class="fc-ico">👥</div>
+      <div class="fc-tag">Inteligencia comunitaria</div>
+      <div class="fc-name">Reportes de usuarios</div>
+      <p class="fc-desc">El corazón del sistema. Cada usuario que reporta 🟢🟡🔴 desde la app o WhatsApp alimenta el mapa en tiempo real. Igual que Waze — sin usuarios no hay dato. Con usuarios, el dato supera al GPS oficial porque incluye contexto real: el bus viene lleno, hay un bloqueo, cambió de ruta.</p>
+      <div class="fc-update">Actualización: instantánea · Precisión: muy alta · Fuente: comunidad</div>
+    </div>
+
+    <div class="fuente-card">
+      <div class="fc-n">03</div>
+      <div class="fc-ico">📱</div>
+      <div class="fc-tag">Canal directo</div>
+      <div class="fc-name">WhatsApp Bot</div>
+      <p class="fc-desc">Los usuarios que activan el reporte por WhatsApp envían un emoji sin abrir la app. El bot procesa el mensaje, identifica la ruta por el perfil del usuario y actualiza el sistema. Esta fuente puede generar 3x más reportes que la app porque elimina la fricción de abrirla.</p>
+      <div class="fc-update">Actualización: instantánea · Volumen: muy alto · Fricción: mínima</div>
+    </div>
+
+    <div class="fuente-card">
+      <div class="fc-n">04</div>
+      <div class="fc-ico">🧠</div>
+      <div class="fc-tag">Aprendizaje automático</div>
+      <div class="fc-name">Patrones históricos</div>
+      <p class="fc-desc">Después de 30 días de datos el sistema aprende que el 99B siempre llega tarde los lunes, que en lluvia la frecuencia baja a la mitad, que hay buses extras los viernes. Esos patrones mejoran automáticamente la predicción incluso cuando no hay reportes recientes.</p>
+      <div class="fc-update">Actualización: continua · Mejora: exponencial con el tiempo</div>
+    </div>
+
+    <div class="fuente-card">
+      <div class="fc-n">05</div>
+      <div class="fc-ico">🗺️</div>
+      <div class="fc-tag">Contexto urbano</div>
+      <div class="fc-name">Tráfico y eventos</div>
+      <p class="fc-desc">Datos de tráfico en tiempo real de fuentes públicas, eventos programados (partidos, conciertos, paros, manifestaciones), condiciones climáticas y festivos. Todo lo que afecta el transporte pero que los sistemas oficiales no incorporan en sus predicciones.</p>
+      <div class="fc-update">Actualización: cada 15 min · Fuente: APIs públicas · Costo: bajo</div>
+    </div>
+
+    <div class="fuente-card">
+      <div class="fc-n">06</div>
+      <div class="fc-ico">📊</div>
+      <div class="fc-tag">Validación institucional</div>
+      <div class="fc-name">Datos de movilidad DANE</div>
+      <p class="fc-desc">Estadísticas oficiales de movilidad urbana del DANE y las secretarías de transporte. Sirven para calibrar el sistema, validar la precisión de los datos comunitarios y detectar cuando hay diferencias sistemáticas que indican cambios en las rutas.</p>
+      <div class="fc-update">Actualización: mensual · Función: calibración y validación</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DATOS QUE CAPTURA ══ -->
+<section class="sec sec-warm" id="datos">
+  <div class="sec-tag">El activo principal</div>
+  <h2>10 datos por persona.<br><em>Millones de personas.</em><br>El negocio real.</h2>
+
+  <p class="lead">HoyQué es gratis para el usuario. Pero cada vez que lo usa genera información que tiene un valor comercial enorme para marcas, empresas y gobiernos. Estos son los datos que captura — cómo los obtiene y para qué sirven.</p>
+
+  <div class="datos-tabla">
+    <div class="dt-header">
+      <div class="dt-th">#</div>
+      <div class="dt-th">Dato capturado</div>
+      <div class="dt-th">Cómo se obtiene</div>
+      <div class="dt-th">Valor</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">📱</div>
+      <div class="dt-td b">Celular verificado</div>
+      <div class="dt-td como">Registro con SMS. Verificación obligatoria.</div>
+      <div class="dt-td val">Muy alto</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">💬</div>
+      <div class="dt-td b">WhatsApp activo</div>
+      <div class="dt-td como">Activación de reporte por WhatsApp.</div>
+      <div class="dt-td val">Muy alto</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">📍</div>
+      <div class="dt-td b">Ciudad y barrio</div>
+      <div class="dt-td como">Registro inicial. Selector de barrio.</div>
+      <div class="dt-td val">Alto</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">🏠</div>
+      <div class="dt-td b">Dirección exacta</div>
+      <div class="dt-td como">Activación de avisos "bus a 5 min de tu parada".</div>
+      <div class="dt-td val">Muy alto</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">🚌</div>
+      <div class="dt-td b">Rutas habituales</div>
+      <div class="dt-td como">Selección en registro. Revela destinos frecuentes.</div>
+      <div class="dt-td val">Alto</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">⏰</div>
+      <div class="dt-td b">Horarios de movimiento</div>
+      <div class="dt-td como">Automático por hora de uso de la app.</div>
+      <div class="dt-td val">Alto</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">📅</div>
+      <div class="dt-td b">Frecuencia de uso</div>
+      <div class="dt-td como">Automático por días activos en la app.</div>
+      <div class="dt-td val">Medio</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">👤</div>
+      <div class="dt-td b">Edad aproximada</div>
+      <div class="dt-td como">Selector en registro para personalizar experiencia.</div>
+      <div class="dt-td val">Alto</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">📊</div>
+      <div class="dt-td b">Operador de celular</div>
+      <div class="dt-td como">Automático del número registrado.</div>
+      <div class="dt-td val">Medio</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-td ico">🗺️</div>
+      <div class="dt-td b">Zonas que frecuenta</div>
+      <div class="dt-td como">Inferido de las rutas y paradas consultadas.</div>
+      <div class="dt-td val">Muy alto</div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:var(--border);">
+    <div style="background:var(--ink2);padding:28px;text-align:center;">
+      <div style="font-family:var(--ff-head);font-size:42px;font-style:italic;color:var(--blue);">10</div>
+      <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,243,238,0.3);margin-top:6px;">Datos por usuario</div>
+    </div>
+    <div style="background:var(--ink2);padding:28px;text-align:center;border-left:1px solid rgba(255,255,255,0.05);border-right:1px solid rgba(255,255,255,0.05);">
+      <div style="font-family:var(--ff-head);font-size:42px;font-style:italic;color:var(--blue);">$10K</div>
+      <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,243,238,0.3);margin-top:6px;">COP valor perfil/mes (financiero)</div>
+    </div>
+    <div style="background:var(--ink2);padding:28px;text-align:center;">
+      <div style="font-family:var(--ff-head);font-size:42px;font-style:italic;color:var(--blue);">95%</div>
+      <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,243,238,0.3);margin-top:6px;">Apertura mensajes WhatsApp</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BENEFICIOS PARA LAS PERSONAS ══ -->
+<section class="sec sec-cream" id="personas">
+  <div class="sec-tag">El beneficio social</div>
+  <h2>Cómo HoyQué cambia<br>la vida de <em>cada persona.</em></h2>
+
+  <p class="lead">El impacto de HoyQué no es solo saber cuándo llega el bus. Es la cadena de consecuencias que tiene saber eso — en el tiempo, en el estrés, en la vida familiar y en la economía de millones de personas.</p>
+
+  <div class="personas-grid">
+
+    <div class="persona-card">
+      <div class="pc-ico">👩‍🏭</div>
+      <div class="pc-body">
+        <div class="pc-quien">El perfil más común</div>
+        <div class="pc-nombre">El trabajador que toma el bus todos los días</div>
+        <p class="pc-desc">En Colombia el trabajador promedio que usa transporte público pierde entre <strong>45 y 90 minutos al día</strong> en incertidumbre — tiempo que pasa parado esperando sin saber si el bus ya pasó o está por llegar. Eso son 300 horas al año. 12 días completos de vida. Perdidos esperando en una esquina.</p>
+        <div class="pc-ejemplos">
+          <div class="pc-ej">Sabe exactamente cuándo salir de la casa. No más "me adelanto por si acaso" ni más carreras inútiles.</div>
+          <div class="pc-ej">Llega a tiempo al trabajo. Menos estrés. Menos mal humor. Mejor rendimiento.</div>
+          <div class="pc-ej">Recupera entre 20 y 40 minutos diarios que antes perdía en incertidumbre.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="pc-ico">👩‍👧</div>
+      <div class="pc-body">
+        <div class="pc-quien">La más ansiosa</div>
+        <div class="pc-nombre">La madre que manda su hijo al colegio en bus</div>
+        <p class="pc-desc">La angustia de no saber si su hijo tomó el bus, si llegó bien, si la ruta está funcionando. HoyQué no solo le dice cuándo llega el bus — le permite a la mamá ver que la ruta de su hijo está operando normal sin tener que llamar cada 5 minutos.</p>
+        <div class="pc-ejemplos">
+          <div class="pc-ej">Ve en tiempo real el estado de la ruta escolar de su hijo.</div>
+          <div class="pc-ej">Recibe alerta automática si la ruta está con demora o problema.</div>
+          <div class="pc-ej">Menos llamadas de ansiedad. Más tranquilidad. La misma información que antes solo tenían las apps de seguimiento de autos.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="pc-ico">🎓</div>
+      <div class="pc-body">
+        <div class="pc-quien">El más habitual</div>
+        <div class="pc-nombre">El estudiante universitario</div>
+        <p class="pc-desc">El estudiante que llega tarde a clase porque el bus falló. Que pierde parciales, talleres y puntos de asistencia por una ruta impredecible. Que calcula mal y llega 20 minutos antes por inseguridad. HoyQué le da lo que necesita: certeza.</p>
+        <div class="pc-ejemplos">
+          <div class="pc-ej">Planea su salida con precisión. Sale a tiempo — ni muy temprano ni tarde.</div>
+          <div class="pc-ej">Menos estrés por transporte. Más energía para estudiar.</div>
+          <div class="pc-ej">Usa los puntos acumulados para canjear datos móviles — que siempre le hacen falta.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="pc-ico">👴</div>
+      <div class="pc-body">
+        <div class="pc-quien">El más vulnerable</div>
+        <div class="pc-nombre">El adulto mayor que depende del transporte</div>
+        <p class="pc-desc">Para el adulto mayor esperar de pie mucho tiempo no es incomodidad — es un problema físico real. Saber cuándo llega el bus le permite sentarse a esperar, planear sus salidas con calma y no tener que correr para alcanzarlo.</p>
+        <div class="pc-ejemplos">
+          <div class="pc-ej">Espera sentado con información. No de pie en la esquina sin saber cuánto falta.</div>
+          <div class="pc-ej">Planea citas médicas y diligencias sin el estrés de la incertidumbre del transporte.</div>
+          <div class="pc-ej">Interfaz simple — solo 3 botones. Sin complicaciones técnicas.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="pc-ico">🏪</div>
+      <div class="pc-body">
+        <div class="pc-quien">El más estratégico</div>
+        <div class="pc-nombre">El tendero y el negocio local</div>
+        <p class="pc-desc">El negocio local cerca de una parada de bus tiene un mercado cautivo que pasa dos veces al día — y no sabe cómo llegar a él. HoyQué le da la vitrina digital exacta frente a sus clientes más naturales en el momento en que están esperando el bus — es decir, sin nada más que hacer.</p>
+        <div class="pc-ejemplos">
+          <div class="pc-ej">Aparece en HoyQué cuando usuarios en su zona esperan el bus — el momento de mayor disponibilidad de atención.</div>
+          <div class="pc-ej">Publica promociones del día que ven exactamente las personas que van a pasar frente a su local.</div>
+          <div class="pc-ej">El plan HoyQué Pro lo posiciona ante sus clientes naturales por $29.900 al mes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="pc-ico">🏛️</div>
+      <div class="pc-body">
+        <div class="pc-quien">El más impactante</div>
+        <div class="pc-nombre">El gobierno y la política pública</div>
+        <p class="pc-desc">Las secretarías de movilidad toman decisiones de rutas, frecuencias y paradas con datos que tienen meses de retraso. HoyQué les da el dato de movilidad real actualizado todos los días — qué rutas están fallando, dónde hay más demanda, qué zonas están desatendidas.</p>
+        <div class="pc-ejemplos">
+          <div class="pc-ej">Identifica en tiempo real qué rutas tienen más quejas de demora — y puede intervenir antes de que sea crisis.</div>
+          <div class="pc-ej">Detecta zonas con alta demanda de transporte no cubierta por el sistema oficial.</div>
+          <div class="pc-ej">Datos para argumentar inversiones en infraestructura con evidencia real de uso.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ IMPACTO SOCIAL ══ -->
+<section class="sec sec-dark" id="impacto">
+  <div class="sec-tag white">El impacto que va más allá</div>
+  <h2 class="white">Por qué HoyQué es<br>una labor <em>social.</em></h2>
+
+  <p class="lead white">El transporte público no es solo un servicio — es la columna vertebral de la movilidad social en Colombia. Quien no puede moverse eficientemente no puede acceder a oportunidades. HoyQué ataca esa inequidad de raíz.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,0.05);margin-top:48px;">
+
+    <div style="background:rgba(255,255,255,0.03);padding:36px 28px;transition:background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
+      <div style="font-family:var(--ff-head);font-size:56px;font-style:italic;color:rgba(255,255,255,0.08);line-height:1;margin-bottom:16px;">01</div>
+      <div style="font-family:var(--ff-head);font-size:18px;color:var(--bg);margin-bottom:10px;">Devuelve tiempo a quien menos lo tiene</div>
+      <p style="font-size:13px;color:rgba(245,243,238,0.5);line-height:1.7;">300 horas al año perdidas en incertidumbre de transporte. Eso no es un dato abstracto — es tiempo con los hijos, tiempo de descanso, tiempo de crecimiento personal. HoyQué lo devuelve.</p>
+      <div style="margin-top:14px;padding:10px 14px;background:rgba(26,75,255,0.1);border-left:2px solid var(--blue);font-size:12px;color:rgba(245,243,238,0.6);">300h/año recuperadas por usuario activo</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.03);padding:36px 28px;transition:background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
+      <div style="font-family:var(--ff-head);font-size:56px;font-style:italic;color:rgba(255,255,255,0.08);line-height:1;margin-bottom:16px;">02</div>
+      <div style="font-family:var(--ff-head);font-size:18px;color:var(--bg);margin-bottom:10px;">Reduce la inequidad de acceso a información</div>
+      <p style="font-size:13px;color:rgba(245,243,238,0.5);line-height:1.7;">Quien tiene carro tiene Waze, tiene información, tiene control. Quien no tiene carro no tiene nada. HoyQué democratiza esa información. El habitante de Soacha merece saber cuándo llega su bus igual que el ejecutivo de Rosales.</p>
+      <div style="margin-top:14px;padding:10px 14px;background:rgba(26,75,255,0.1);border-left:2px solid var(--blue);font-size:12px;color:rgba(245,243,238,0.6);">Información como derecho — no como privilegio</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.03);padding:36px 28px;transition:background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
+      <div style="font-family:var(--ff-head);font-size:56px;font-style:italic;color:rgba(255,255,255,0.08);line-height:1;margin-bottom:16px;">03</div>
+      <div style="font-family:var(--ff-head);font-size:18px;color:var(--bg);margin-bottom:10px;">Activa la economía del comercio local</div>
+      <p style="font-size:13px;color:rgba(245,243,238,0.5);line-height:1.7;">Millones de personas pasan frente a miles de negocios locales dos veces al día sin que esos negocios tengan cómo llegar a ellos digitalmente. HoyQué crea ese puente y activa una economía local que hoy está desconectada del mundo digital.</p>
+      <div style="margin-top:14px;padding:10px 14px;background:rgba(26,75,255,0.1);border-left:2px solid var(--blue);font-size:12px;color:rgba(245,243,238,0.6);">El tendero digital frente a su mercado natural</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.03);padding:36px 28px;transition:background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
+      <div style="font-family:var(--ff-head);font-size:56px;font-style:italic;color:rgba(255,255,255,0.08);line-height:1;margin-bottom:16px;">04</div>
+      <div style="font-family:var(--ff-head);font-size:18px;color:var(--bg);margin-bottom:10px;">Mejora la política pública de transporte</div>
+      <p style="font-size:13px;color:rgba(245,243,238,0.5);line-height:1.7;">El gobierno toma decisiones de rutas con encuestas que tienen 6 meses de retraso. Con los datos de HoyQué puede tomar mejores decisiones sobre dónde invertir en transporte, qué rutas mejorar y cómo distribuir los recursos públicos con mayor impacto.</p>
+      <div style="margin-top:14px;padding:10px 14px;background:rgba(26,75,255,0.1);border-left:2px solid var(--blue);font-size:12px;color:rgba(245,243,238,0.6);">Datos reales para decisiones mejores</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.03);padding:36px 28px;transition:background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
+      <div style="font-family:var(--ff-head);font-size:56px;font-style:italic;color:rgba(255,255,255,0.08);line-height:1;margin-bottom:16px;">05</div>
+      <div style="font-family:var(--ff-head);font-size:18px;color:var(--bg);margin-bottom:10px;">Reduce el estrés cotidiano de millones</div>
+      <p style="font-size:13px;color:rgba(245,243,238,0.5);line-height:1.7;">La incertidumbre es una de las principales fuentes de estrés. No saber cuándo llega el bus es incertidumbre pura, dos veces al día, todos los días. HoyQué convierte esa incertidumbre en información. Y la información da tranquilidad.</p>
+      <div style="margin-top:14px;padding:10px 14px;background:rgba(26,75,255,0.1);border-left:2px solid var(--blue);font-size:12px;color:rgba(245,243,238,0.6);">Menos estrés. Mejor calidad de vida.</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.03);padding:36px 28px;transition:background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'">
+      <div style="font-family:var(--ff-head);font-size:56px;font-style:italic;color:rgba(255,255,255,0.08);line-height:1;margin-bottom:16px;">06</div>
+      <div style="font-family:var(--ff-head);font-size:18px;color:var(--bg);margin-bottom:10px;">Crea la primera red de datos urbanos de Colombia</div>
+      <p style="font-size:13px;color:rgba(245,243,238,0.5);line-height:1.7;">El mapa de movilidad que HoyQué construye no existe en ningún otro lugar. Es el primer registro en tiempo real de cómo se mueve Colombia — quiénes, a dónde, cuándo, por qué rutas. Ese activo tiene valor para el país más allá del negocio.</p>
+      <div style="margin-top:14px;padding:10px 14px;background:rgba(26,75,255,0.1);border-left:2px solid var(--blue);font-size:12px;color:rgba(245,243,238,0.6);">El mapa de movilidad social de Colombia</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ MONETIZACIÓN ══ -->
+<section class="sec sec-warm" id="monetizacion">
+  <div class="sec-tag">El modelo de negocio</div>
+  <h2>Gratis para el usuario.<br><em>Seis flujos</em><br>de ingreso.</h2>
+
+  <p class="lead">HoyQué no le cobra al usuario nunca. El modelo es diferente: los datos que el uso natural de la app genera se monetizan de seis formas distintas que crecen con el número de usuarios.</p>
+
+  <div class="mono-grid">
+    <div class="mono-card">
+      <div class="mono-n">Flujo 1 · El más rápido</div>
+      <div class="mono-title">Publicidad contextual</div>
+      <p class="mono-desc">Anuncios que aparecen cuando el usuario está en el contexto exacto del producto. Un restaurante aparece cuando buscas el bus que te lleva cerca. Un seguro de accidentes aparece cuando reportas inseguridad. Conversión 5x mayor a la publicidad genérica.</p>
+      <div class="mono-valor">$3.000M COP/mes</div>
+      <div class="mono-val-sub">Al año 1 con 1.2M usuarios activos</div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-n">Flujo 2 · El más poderoso</div>
+      <div class="mono-title">Ventas WhatsApp contra entrega</div>
+      <p class="mono-desc">Con el WhatsApp verificado de 800.000 usuarios, HoyQué puede enviar ofertas de productos directamente. El usuario responde "quiero" y recibe en casa contra entrega. Tasa de apertura 95%. Por campaña a 100K usuarios: 3.500 ventas × $15.000 margen = $52.5M COP.</p>
+      <div class="mono-valor">$720M COP/mes</div>
+      <div class="mono-val-sub">Al mes 12 con campañas propias</div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-n">Flujo 3 · El escalable</div>
+      <div class="mono-title">Lista a terceros (CPL)</div>
+      <p class="mono-desc">Otras marcas pagan por acceder a la lista segmentada de HoyQué para sus propias campañas. El precio: entre $3.000 y $8.000 COP por lead generado. Con 500.000 leads activos y 4 campañas al mes para terceros, el ingreso es consistente y sin costo variable.</p>
+      <div class="mono-valor">$320M COP/mes</div>
+      <div class="mono-val-sub">Al mes 12 · Bajo costo operativo</div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-n">Flujo 4 · El premium</div>
+      <div class="mono-title">HoyQué Pro para negocios</div>
+      <p class="mono-desc">Los negocios locales pagan $29.900/mes por aparecer destacados cuando usuarios de su zona esperan el bus. Es el anuncio más eficiente que existe: el cliente está parado frente a tu local, no tiene nada que hacer y tiene el celular en la mano. Cero desperdicio.</p>
+      <div class="mono-valor">$120M COP/mes</div>
+      <div class="mono-val-sub">Con 4.000 negocios activos · Año 1</div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-n">Flujo 5 · El B2B</div>
+      <div class="mono-title">Datos para empresas y gobierno</div>
+      <p class="mono-desc">Bancolombia paga por scoring crediticio basado en movilidad. Claro paga por el mapa de dónde están sus usuarios. La Alcaldía paga por el análisis de rutas más usadas. Contratos entre $5 y $200 millones al mes. Sin usuarios adicionales — solo el dato ya capturado.</p>
+      <div class="mono-valor">$100M COP/mes</div>
+      <div class="mono-val-sub">Desde mes 8 · Alto margen</div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-n">Flujo 6 · El de Dunamix</div>
+      <div class="mono-title">Canal de distribución Dunamix</div>
+      <p class="mono-desc">La lista de HoyQué es el canal perfecto para vender Rodillax, Lumbrax y Menstruax directamente a los usuarios — personas de estrato 2 y 3 con dolores físicos reales que ya compraron productos naturales similares. El canal de distribución que Dunamix necesita para multiplicar x10.</p>
+      <div class="mono-valor">$210M COP/mes</div>
+      <div class="mono-val-sub">4 campañas × $52.5M · Mes 6</div>
+    </div>
+  </div>
+
+  <!-- PROYECCIÓN -->
+  <div style="margin-top:48px;">
+    <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);margin-bottom:16px;">Proyección 12 meses · COP</div>
+    <div class="proy-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Período</th>
+            <th>Usuarios</th>
+            <th>WhatsApp activos</th>
+            <th>Ingreso mensual</th>
+            <th>Canal principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="b">Mes 1–2</td><td>0 → 50K</td><td class="bl">0 → 20K</td><td class="g">$0 → $80M</td><td>Activación marketing</td></tr>
+          <tr><td class="b">Mes 3–4</td><td>50K → 200K</td><td class="bl">20K → 80K</td><td class="g">$80M → $350M</td><td>Publicidad + primeras campañas</td></tr>
+          <tr><td class="b">Mes 5–6</td><td>200K → 400K</td><td class="bl">80K → 180K</td><td class="g">$350M → $700M</td><td>WhatsApp + Dunamix activo</td></tr>
+          <tr><td class="b">Mes 7–9</td><td>400K → 700K</td><td class="bl">180K → 320K</td><td class="g">$700M → $1.100M</td><td>B2B + partnerships</td></tr>
+          <tr><td class="b">Mes 10–12</td><td>700K → 1.2M</td><td class="bl">320K → 600K</td><td class="g">$1.100M → $1.580M</td><td>Todos los flujos activos</td></tr>
+          <tr class="total-row">
+            <td class="b">Año 1 total</td>
+            <td class="big">1.2M usuarios</td>
+            <td class="big">600K WhatsApp</td>
+            <td class="big">$1.580M/mes</td>
+            <td>90% margen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COSTO DE ARRANQUE ══ -->
+<section class="sec sec-blue" id="costos">
+  <div class="sec-tag white">La inversión</div>
+  <h2 class="white">$2.700.000 pesos.<br><em>Eso es todo</em><br>lo que cuesta empezar.</h2>
+
+  <p class="lead white">Con tu equipo ya listo — 2 desarrolladores y equipo de marketing — el costo de arrancar es mínimo. Aquí están los únicos gastos reales.</p>
+
+  <div class="costos-grid" style="margin-top:48px;">
+    <div class="costo-card" style="background:rgba(255,255,255,0.1);border:none;">
+      <div class="cc-cat" style="color:rgba(255,255,255,0.5);">Plataformas</div>
+      <div class="cc-n" style="color:white;">$125 USD</div>
+      <div class="cc-l" style="color:rgba(255,255,255,0.5);">Google Play $25 + Apple $99/año</div>
+    </div>
+    <div class="costo-card" style="background:rgba(255,255,255,0.1);border:none;">
+      <div class="cc-cat" style="color:rgba(255,255,255,0.5);">Backend todo incluido</div>
+      <div class="cc-n" style="color:white;">$25 USD/mes</div>
+      <div class="cc-l" style="color:rgba(255,255,255,0.5);">Supabase Pro — base de datos, auth, realtime</div>
+    </div>
+    <div class="costo-card" style="background:rgba(255,255,255,0.1);border:none;">
+      <div class="cc-cat" style="color:rgba(255,255,255,0.5);">WhatsApp masivo</div>
+      <div class="cc-n" style="color:white;">$49 USD/mes</div>
+      <div class="cc-l" style="color:rgba(255,255,255,0.5);">WATI — bot + envíos + CRM</div>
+    </div>
+    <div class="costo-card" style="background:rgba(255,255,255,0.1);border:none;">
+      <div class="cc-cat" style="color:rgba(255,255,255,0.5);">Verificación SMS</div>
+      <div class="cc-n" style="color:white;">$150 USD</div>
+      <div class="cc-l" style="color:rgba(255,255,255,0.5);">Twilio · primeros 10.000 registros</div>
+    </div>
+    <div class="costo-card" style="background:rgba(255,255,255,0.1);border:none;">
+      <div class="cc-cat" style="color:rgba(255,255,255,0.5);">QR en paradas físicas</div>
+      <div class="cc-n" style="color:white;">$120K COP</div>
+      <div class="cc-l" style="color:rgba(255,255,255,0.5);">100 stickers vinilo · 3 ciudades</div>
+    </div>
+    <div class="costo-card" style="background:rgba(255,255,255,0.95);border:none;">
+      <div class="cc-cat" style="color:var(--blue);">TOTAL PARA ARRANCAR</div>
+      <div class="cc-n" style="color:var(--blue);font-size:32px;">$2.7M COP</div>
+      <div class="cc-l" style="color:var(--blue);">Con tu equipo ya listo</div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;background:rgba(255,255,255,0.08);padding:24px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div style="font-family:var(--ff-head);font-size:18px;font-style:italic;color:rgba(255,255,255,0.7);">Costo mensual operativo después del lanzamiento</div>
+    <div style="font-family:var(--ff-head);font-size:32px;color:white;">$74 USD/mes</div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.5);max-width:360px;line-height:1.6;">Supabase $25 + WATI $49. Menos del 0.005% del ingreso del mes 6. El margen operativo supera el 90%.</div>
+  </div>
+</section>
+
+<!-- ══ MARKETING ══ -->
+<section class="sec sec-cream" id="marketing">
+  <div class="sec-tag">Cómo llegar al mercado</div>
+  <h2>8 ganchos para<br>que millones<br><em>lo descarguen.</em></h2>
+
+  <p class="lead">El gancho central es uno: resolver el problema más urgente y cotidiano del colombiano que usa bus. Todo lo demás amplifica ese gancho.</p>
+
+  <div class="marketing-steps">
+    <div class="ms-item">
+      <div class="ms-n">1</div>
+      <div class="ms-body">
+        <div class="ms-canal">TikTok · Orgánico</div>
+        <div class="ms-title">El video del problema — sin mencionar la solución</div>
+        <p class="ms-desc">Videos de personas esperando el bus bajo el sol, bajo la lluvia, corriendo para alcanzarlo. Sin guión. Solo el dolor real. El copy: "¿Y si pudieras saber exactamente cuándo llega tu bus?" El que más vistas genere recibe premio. La gente comparte porque se identifica.</p>
+      </div>
+      <div class="ms-meta">
+        <div class="ms-costo">$0</div>
+        <div class="ms-result">Semana 1</div>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-n">2</div>
+      <div class="ms-body">
+        <div class="ms-canal">Guerrilla · Paradas</div>
+        <div class="ms-title">Demo en vivo en los portales de bus más concurridos</div>
+        <p class="ms-desc">3 personas en cada portal de TransMilenio y estación de Metro durante 5 días. No reparten volantes — muestran en el celular del transeúnte dónde está su bus en tiempo real. La demostración en vivo es el anuncio más poderoso. Ver = creer = descargar.</p>
+      </div>
+      <div class="ms-meta">
+        <div class="ms-costo">$8M COP</div>
+        <div class="ms-result">15K descargas</div>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-n">3</div>
+      <div class="ms-body">
+        <div class="ms-canal">Físico · QR en paradas</div>
+        <div class="ms-title">Código QR en las 100 paradas más transitadas</div>
+        <p class="ms-desc">Un sticker de vinilo con QR en la parada. Dice solo: "Escanea para saber cuándo llega tu bus." El usuario escanea porque tiene el problema en ese momento. Sin registro previo ve el dato. Después se registra. 3 millones de impresiones al año con $120.000 pesos de inversión.</p>
+      </div>
+      <div class="ms-meta">
+        <div class="ms-costo">$120K COP</div>
+        <div class="ms-result">3M impresiones/año</div>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-n">4</div>
+      <div class="ms-body">
+        <div class="ms-canal">WhatsApp · Grupos de ruta</div>
+        <div class="ms-title">El bot en los grupos donde la gente ya se organiza</div>
+        <p class="ms-desc">Los grupos de WhatsApp de rutas de bus ya existen — con miles de personas que se avisan mutuamente. HoyQué no compite con esos grupos: ofrece un bot que participa en ellos respondiendo preguntas en tiempo real. Penetrar esos grupos es acceder a millones de usuarios sin gastar nada.</p>
+      </div>
+      <div class="ms-meta">
+        <div class="ms-costo">$49 USD/mes</div>
+        <div class="ms-result">2M usuarios potenciales</div>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-n">5</div>
+      <div class="ms-body">
+        <div class="ms-canal">Referidos · Datos móviles</div>
+        <div class="ms-title">Trae 3 amigos y gana 500MB de datos gratis</div>
+        <p class="ms-desc">Los datos móviles son la moneda de mayor valor para el usuario de transporte público en Colombia. Siempre le faltan. La promesa de 500MB a cambio de 3 invitaciones activa el efecto viral más poderoso posible — sin costo en dinero, solo en alianza con operador de telefonía.</p>
+      </div>
+      <div class="ms-meta">
+        <div class="ms-costo">$0 (alianza)</div>
+        <div class="ms-result">40K usuarios/mes</div>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-n">6</div>
+      <div class="ms-body">
+        <div class="ms-canal">Institucional · Convenio</div>
+        <div class="ms-title">Alianza con TransMilenio y Metro de Medellín</div>
+        <p class="ms-desc">Si TransMilenio o el Metro firman un convenio de datos — ellos dan acceso a su GPS, HoyQué les da los datos de comportamiento de usuarios — la app pasa a ser la app oficial de transporte de la ciudad. Ese respaldo institucional elimina la fricción de adopción masiva en días.</p>
+      </div>
+      <div class="ms-meta">
+        <div class="ms-costo">$0 (convenio)</div>
+        <div class="ms-result">Adopción masiva</div>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-n">7</div>
+      <div class="ms-body">
+        <div class="ms-canal">Conductores · Canal directo</div>
+        <div class="ms-title">Los conductores como distribuidores naturales</div>
+        <p class="ms-desc">Un conductor que les dice a sus 40 pasajeros diarios "descarguen HoyQué y califiquen mi ruta" es un vendedor con credibilidad máxima. El incentivo: su calificación positiva le sirve para negociar con la empresa. 5.000 conductores activos = 200.000 pasajeros alcanzados diariamente.</p>
+      </div>
+      <div class="ms-meta">
+        <div class="ms-costo">$0</div>
+        <div class="ms-result">200K/día exposición</div>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-n">8</div>
+      <div class="ms-body">
+        <div class="ms-canal">Pauta pagada · Meta + TikTok</div>
+        <div class="ms-title">Desde el mes 4 — el acelerador</div>
+        <p class="ms-desc">Con los primeros ingresos activos se activa pauta pagada. No para todas las ciudades — focalizada en las rutas más usadas de las 3 ciudades principales. El mensaje no es "descarga la app" sino "¿Cuándo llega el 99B?" El usuario hace clic porque quiere la respuesta. La app viene después.</p>
+      </div>
+      <div class="ms-meta">
+        <div class="ms-costo">$15M COP/mes</div>
+        <div class="ms-result">30K usuarios/mes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ESCALABILIDAD ══ -->
+<section class="sec sec-warm" id="escala">
+  <div class="sec-tag">El techo es el idioma</div>
+  <h2>De Colombia<br>al <em>mundo hispanohablante.</em></h2>
+
+  <p class="lead">La arquitectura técnica es la misma en Colombia que en México. El producto es el mismo. Solo cambia el contenido local. Eso es escalabilidad real.</p>
+
+  <div class="escala-steps">
+    <div class="es-step">
+      <div class="es-n">1</div>
+      <div class="es-flag">🇨🇴</div>
+      <div class="es-title">Colombia</div>
+      <p class="es-desc">10 ciudades principales. Validar el modelo. 1.2M usuarios año 1.</p>
+      <div class="es-val">Año 1 · $1.580M/mes</div>
+    </div>
+    <div class="es-step">
+      <div class="es-n">2</div>
+      <div class="es-flag">🇲🇽</div>
+      <div class="es-title">México</div>
+      <p class="es-desc">130M habitantes. Mismo modelo. 5x el tamaño de Colombia.</p>
+      <div class="es-val">Año 2 · mercado 5x</div>
+    </div>
+    <div class="es-step">
+      <div class="es-n">3</div>
+      <div class="es-flag">🌎</div>
+      <div class="es-title">LATAM</div>
+      <p class="es-desc">Argentina, Chile, Perú, Venezuela. El transporte público es el mismo problema en toda la región.</p>
+      <div class="es-val">Año 3 · 580M usuarios potenciales</div>
+    </div>
+    <div class="es-step">
+      <div class="es-n">4</div>
+      <div class="es-flag">🌍</div>
+      <div class="es-title">Global</div>
+      <p class="es-desc">El problema del transporte público es universal. El modelo funciona en cualquier ciudad del mundo.</p>
+      <div class="es-val">Año 5 · El Waze global del bus</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PLAN DE TRABAJO ══ -->
+<section class="sec sec-cream" id="plan">
+  <div class="sec-tag">Para el equipo</div>
+  <h2>6 semanas.<br><em>De cero al lanzamiento.</em></h2>
+
+  <p class="lead">Con 2 desarrolladores y equipo de marketing, este es el cronograma real — sin romanticismo. Lo que se hace cada semana, en qué orden y con qué resultado.</p>
+
+  <div class="plan-timeline">
+
+    <div class="pt-item">
+      <div class="pt-n"><div class="pt-dot"></div></div>
+      <div class="pt-body">
+        <div class="pt-semana">Semana 1 · Desarrollador 1</div>
+        <div class="pt-title">Backend: Supabase + rutas GTFS</div>
+        <p class="pt-desc">Configurar Supabase. Descargar los datos GTFS gratuitos de TransMilenio y SITP. Cargar la base de datos de rutas, paradas y horarios. Construir el sistema de registro y verificación por SMS con Twilio. Al final de la semana: el servidor funciona, las rutas están cargadas y se puede registrar un usuario.</p>
+        <div class="pt-tags">
+          <div class="pt-tag key">Supabase configurado</div>
+          <div class="pt-tag">GTFS cargado</div>
+          <div class="pt-tag key">Registro funcional</div>
+          <div class="pt-tag">SMS verificación</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-item">
+      <div class="pt-n"><div class="pt-dot"></div></div>
+      <div class="pt-body">
+        <div class="pt-semana">Semana 1 · Desarrollador 2</div>
+        <div class="pt-title">Frontend: Las 3 pantallas básicas</div>
+        <p class="pt-desc">Diseñar y construir en React Native o Flutter las 3 pantallas del MVP: la pantalla de parada con los buses, la pantalla de reporte con los 3 botones (🟢🟡🔴) y la pantalla de perfil del usuario. Sin funciones extra. Solo lo esencial que funciona perfectamente.</p>
+        <div class="pt-tags">
+          <div class="pt-tag key">3 pantallas listas</div>
+          <div class="pt-tag">Android y iPhone</div>
+          <div class="pt-tag">Diseño limpio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-item">
+      <div class="pt-n"><div class="pt-dot"></div></div>
+      <div class="pt-body">
+        <div class="pt-semana">Semana 2 · Los dos juntos</div>
+        <div class="pt-title">Integración: Mapa + reportes en tiempo real</div>
+        <p class="pt-desc">Integrar OpenStreetMap gratuito con los datos de rutas. Conectar el sistema de reportes para que cuando alguien pulse 🟢 todos los usuarios de la misma ruta lo vean en segundos. Integrar OneSignal para notificaciones. Integrar WATI para el bot de WhatsApp.</p>
+        <div class="pt-tags">
+          <div class="pt-tag key">Mapa funcionando</div>
+          <div class="pt-tag">Reportes en tiempo real</div>
+          <div class="pt-tag key">WhatsApp bot activo</div>
+          <div class="pt-tag">Notificaciones</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-item">
+      <div class="pt-n"><div class="pt-dot"></div></div>
+      <div class="pt-body">
+        <div class="pt-semana">Semana 3 · Marketing</div>
+        <div class="pt-title">Grabación de contenido + primera activación</div>
+        <p class="pt-desc">El equipo de marketing graba los primeros 5 videos en paradas reales de Bogotá — el problema, sin la solución. Contacta los primeros 20 líderes de grupos de WhatsApp de rutas. Imprime los 100 stickers con QR. Identifica los 5 portales de TransMilenio para la guerrilla.</p>
+        <div class="pt-tags">
+          <div class="pt-tag key">5 videos grabados</div>
+          <div class="pt-tag">20 líderes contactados</div>
+          <div class="pt-tag key">100 stickers listos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-item">
+      <div class="pt-n"><div class="pt-dot"></div></div>
+      <div class="pt-body">
+        <div class="pt-semana">Semana 4 · Beta</div>
+        <div class="pt-title">500 usuarios reales. Probar todo.</div>
+        <p class="pt-desc">Invitar 500 personas de la red personal y de los grupos de WhatsApp contactados. Dejarlos usar la app sin ayuda. Observar dónde se confunden, qué reportan más, qué falla. Los datos de esos 500 usuarios son más valiosos que cualquier análisis previo. Ajustar lo que sea necesario.</p>
+        <div class="pt-tags">
+          <div class="pt-tag key">500 beta usuarios</div>
+          <div class="pt-tag">Observación en vivo</div>
+          <div class="pt-tag key">Correcciones urgentes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-item">
+      <div class="pt-n"><div class="pt-dot"></div></div>
+      <div class="pt-body">
+        <div class="pt-semana">Semana 5</div>
+        <div class="pt-title">Correcciones + publicación en tiendas</div>
+        <p class="pt-desc">Implementar los ajustes identificados en la beta. Publicar en Google Play y App Store. El proceso de aprobación de Apple tarda entre 1 y 3 días — hay que tenerlo en cuenta. Preparar los materiales de lanzamiento: videos de TikTok, comunicado para grupos de WhatsApp, briefing para la guerrilla.</p>
+        <div class="pt-tags">
+          <div class="pt-tag key">App en tiendas</div>
+          <div class="pt-tag">Materiales listos</div>
+          <div class="pt-tag">Equipo coordinado</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-item">
+      <div class="pt-n"><div class="pt-dot" style="background:var(--green);border-color:var(--green);"></div></div>
+      <div class="pt-body">
+        <div class="pt-semana" style="color:var(--green);">Semana 6 · Lanzamiento</div>
+        <div class="pt-title">Todo al mismo tiempo. Un solo día.</div>
+        <p class="pt-desc">El mismo día: publicar los 5 videos en TikTok, activar los líderes de grupos de WhatsApp, pegar los stickers en las paradas, desplegar los equipos de guerrilla en los portales. Todo coordinado para crear el máximo impacto en las primeras 48 horas. La masa crítica inicial determina si el efecto viral se activa o no.</p>
+        <div class="pt-tags">
+          <div class="pt-tag key">TikTok + WhatsApp</div>
+          <div class="pt-tag key">Guerrilla portales</div>
+          <div class="pt-tag">QR en paradas</div>
+          <div class="pt-tag key">Meta: 5.000 descargas en 48h</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ CIERRE ══ -->
+<section class="cierre">
+  <h2>
+    28 millones de colombianos<br>
+    esperan el bus<br>
+    <em>sin saber</em><br>
+    cuándo llega.<br>
+    Tú puedes<br>
+    <em>cambiar eso.</em>
+  </h2>
+  <p>
+    HoyQué no es la app de transporte de Colombia. Es el Waze de quien no tiene carro — la herramienta que el 60% de Colombia lleva décadas necesitando y que nadie ha construido bien. Hasta ahora.
+  </p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <button class="cierre-btn">Lanzar en 6 semanas →</button>
+    <button class="cierre-btn" style="background:transparent;color:rgba(245,243,238,0.5);border:1px solid rgba(255,255,255,0.1);">Ver el MVP interactivo</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">HoyQué</div>
+    <div class="footer-tag">"El Waze de quien no tiene carro"</div>
+  </div>
+  <div class="footer-centro">
+    hoyque.co · Colombia → LATAM<br>
+    Gratis para siempre para el usuario<br>
+    Supabase · React Native · WATI · OpenStreetMap
+  </div>
+  <div class="footer-vals">
+    Reciprocidad · Acceso Universal<br>
+    Transparencia · Comunidad Primero
+  </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+// ─── REVEAL ───
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.06});
+document.querySelectorAll('.sec').forEach(el=>obs.observe(el));
+
+// ─── SIMULADOR BUS ───
+let simMins = 7;
+let simReportes = 2;
+let simInterval;
+
+function iniciarSim(){
+  simInterval = setInterval(()=>{
+    if(simMins > 0){
+      simMins--;
+      document.getElementById('simMins').textContent = simMins;
+      const pct = ((7 - simMins) / 7 * 100);
+      document.getElementById('simBarra').style.width = pct + '%';
+      if(simMins === 0){
+        document.getElementById('simEstado').textContent = '🚌 ¡Llegó a tu parada!';
+        document.getElementById('simBarra').style.background = 'var(--green2)';
+        setTimeout(()=>{
+          simMins = Math.floor(Math.random()*6)+5;
+          document.getElementById('simEstado').textContent = '🟢 En camino normal';
+          document.getElementById('simBarra').style.background = 'var(--green2)';
+          document.getElementById('simBarra').style.width = '0%';
+          document.getElementById('simMins').textContent = simMins;
+        }, 2000);
+      }
+    }
+  }, 1500);
+}
+
+iniciarSim();
+
+function reportarSim(tipo){
+  simReportes++;
+  const configs = {
+    verde:{estado:'🟢 En camino normal',color:'var(--green2)',delta:-1},
+    amarillo:{estado:'🟡 Viene lleno',color:'var(--amber)',delta:2},
+    rojo:{estado:'🔴 Con demora',color:'var(--red)',delta:5},
+  };
+  const c = configs[tipo];
+  document.getElementById('simEstado').textContent = c.estado;
+  document.getElementById('simBarra').style.background = c.color;
+  simMins = Math.max(1, simMins + c.delta);
+  document.getElementById('simMins').textContent = simMins;
+
+  const hora = new Date();
+  const t = `${hora.getHours()}:${hora.getMinutes().toString().padStart(2,'0')}`;
+  const emos = {verde:'🟢',amarillo:'🟡',rojo:'🔴'};
+  const cont = document.getElementById('simReportes');
+  const nuevo = document.createElement('div');
+  nuevo.className = 'rt-reporte';
+  nuevo.style.borderColor = c.color;
+  nuevo.style.color = c.color;
+  nuevo.textContent = `${emos[tipo]} Usuario · ahora`;
+  cont.insertBefore(nuevo, cont.firstChild);
+  if(cont.children.length > 4) cont.removeChild(cont.lastChild);
+
+  // Flash del simulador
+  const sim = document.querySelector('.simulador');
+  sim.style.borderLeft = `3px solid ${c.color}`;
+  setTimeout(()=>{sim.style.borderLeft='none';},1000);
+}
+
+// ─── BOTONES HOVER ───
+document.querySelectorAll('.cierre-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.getElementById('que-es')?.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+
+</body>
+</html>
